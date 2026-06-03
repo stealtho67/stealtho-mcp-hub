@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --status-online: #00ff88;
+    --status-working: #00d4ff;
+    --status-pending: #ffb800;
+    --status-error: #ff3366;
+    --status-offline: #4a5568;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #1e293b transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #1e293b;
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #2a4a7a;
+  }
+
+  body {
+    @apply bg-stealtho-dark text-gray-100;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background-color: rgba(0, 212, 255, 0.2);
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-lg border border-stealtho-border bg-stealtho-surface p-4;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-md bg-stealtho-cyan/20 px-4 py-2 text-sm font-medium text-stealtho-cyan transition hover:bg-stealtho-cyan/30;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-md border border-stealtho-border px-4 py-2 text-sm font-medium text-gray-300 transition hover:bg-stealtho-blue/20;
+  }
+}

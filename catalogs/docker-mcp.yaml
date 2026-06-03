@@ -1,0 +1,259 @@
+# =============================================================================
+# Reference: Official Docker MCP Catalog
+# =============================================================================
+# This file is a REFERENCE COPY of the standard public Docker MCP catalog.
+# It is provided for comparison and documentation purposes only.
+#
+# DO NOT MODIFY THIS FILE DIRECTLY.
+# - To add custom StealthO servers, edit catalogs/stealtho-custom.yaml instead.
+# - To enable/disable servers, edit registry/registry.yaml instead.
+# - If Docker publishes an updated official catalog, replace this file entirely.
+#
+# Source: https://hub.docker.com/_/docker-mcp-catalog (reference)
+# =============================================================================
+
+version: 2
+name: docker-mcp
+displayName: Docker Official MCP Servers
+registry:
+  filesystem:
+    description: Provide safe read/write access to the filesystem.
+    title: Filesystem
+    type: server
+    image: docker/mcp-quickstart:filesystem
+    tools:
+      - name: list_allowed_directories
+      - name: list_directory
+      - name: read_file
+      - name: write_file
+      - name: search_files
+      - name: create_directory
+      - name: move_file
+      - name: copy_file
+      - name: get_file_info
+  filesystem-github:
+    description: Provide safe read/write access to filesystem using a GitHub Codespace as a trust base.
+    title: Filesystem (GitHub)
+    type: server
+    image: docker/mcp-quickstart:filesystem-github
+    tools:
+      - name: list_directory
+      - name: read_multiple_files
+      - name: write_file
+      - name: create_directory
+      - name: search_files
+      - name: move_file
+      - name: copy_file
+      - name: get_file_info
+  sqlite:
+    description: Read-only access to SQLite databases for analysis.
+    title: SQLite
+    type: server
+    image: docker/mcp-quickstart:sqlite
+    tools:
+      - name: execute_sql_read_query
+      - name: list_tables
+      - name: describe_table
+      - name: search_foreign_keys
+  github:
+    description: GitHub API integration for repository management.
+    title: GitHub
+    type: server
+    image: docker/mcp-quickstart:github
+    tools:
+      - name: add_issue_comment
+      - name: create_branch
+      - name: create_commit
+      - name: create_issue
+      - name: create_or_update_file
+      - name: create_pull_request
+      - name: create_pull_request_review
+      - name: delete_branch
+      - name: fork_repository
+      - name: get_branch_info
+      - name: get_issue
+      - name: get_pull_request
+      - name: get_repository
+      - name: list_branches
+      - name: list_commits
+      - name: list_issues
+      - name: list_pull_requests
+      - name: merge_pull_request
+      - name: push_files
+      - name: search_code
+      - name: search_issues
+      - name: search_repositories
+      - name: search_users
+      - name: update_branch
+      - name: update_pull_request
+  fetch:
+    description: Fetch web content (HTML, JSON, text) via HTTP/HTTPS.
+    title: Fetch
+    type: server
+    image: docker/mcp-quickstart:fetch
+    tools:
+      - name: fetch
+  playwright:
+    description: Browser automation for web scraping, screenshots, and JavaScript rendering.
+    title: Playwright
+    type: server
+    image: docker/mcp-quickstart:playwright
+    tools:
+      - name: browser_navigate
+      - name: browser_click
+      - name: browser_type
+      - name: browser_snapshot
+      - name: browser_screenshot
+      - name: browser_get_element
+      - name: browser_set_locale
+      - name: browser_set_viewport
+      - name: browser_scroll
+      - name: browser_go_back
+      - name: browser_close
+  memory:
+    description: Persistent knowledge graph memory for cross-session context.
+    title: Memory
+    type: server
+    image: docker/mcp-quickstart:memory
+    tools:
+      - name: add_observation
+      - name: add_relation
+      - name: create_entities
+      - name: delete_entities
+      - name: delete_observations
+      - name: delete_relations
+      - name: open_nodes
+      - name: read_graph
+      - name: search_nodes
+  mcp-installer:
+    description: Install, list, and remove other MCP servers (npx-based).
+    title: MCP Installer
+    type: server
+    image: docker/mcp-quickstart:mcp-installer
+    tools:
+      - name: mcp_install
+      - name: mcp_uninstall
+      - name: mcp_list_installed
+  redis:
+    description: In-memory data store operations via Redis.
+    title: Redis
+    type: server
+    image: docker/mcp-quickstart:redis
+    tools:
+      - name: redis_set
+      - name: redis_get
+      - name: redis_delete
+      - name: redis_exists
+      - name: redis_lpush
+      - name: redis_rpush
+      - name: redis_lpop
+      - name: redis_rpop
+      - name: redis_llen
+      - name: redis_lrange
+      - name: redis_hset
+      - name: redis_hget
+      - name: redis_hgetall
+      - name: redis_hdel
+      - name: redis_sadd
+      - name: redis_smembers
+      - name: redis_srem
+      - name: redis_keys
+      - name: redis_expire
+      - name: redis_ttl
+  brave-web-search:
+    description: Web search using Brave Search API with rate limiting.
+    title: Brave Web Search
+    type: server
+    image: docker/mcp-quickstart:brave-web-search
+    tools:
+      - name: brave_web_search
+      - name: brave_local_search
+  sequential-thinking:
+    description: Guided step-by-step reasoning for complex problems.
+    title: Sequential Thinking
+    type: server
+    image: docker/mcp-quickstart:sequential-thinking
+    tools:
+      - name: sequential_thinking
+  slack:
+    description: Access Slack workspaces for messaging and channel management.
+    title: Slack
+    type: server
+    image: docker/mcp-quickstart:slack
+    tools:
+      - name: slack_list_channels
+      - name: slack_post_message
+      - name: slack_reply_to_thread
+  puppeteer:
+    description: Browser automation using Puppeteer for web tasks.
+    title: Puppeteer
+    type: server
+    image: docker/mcp-quickstart:puppeteer
+    tools:
+      - name: puppeteer_navigate
+      - name: puppeteer_screenshot
+      - name: puppeteer_click
+      - name: puppeteer_fill
+      - name: puppeteer_select
+      - name: puppeteer_hover
+      - name: puppeteer_evaluate
+  sentry:
+    description: Error tracking and performance monitoring via Sentry.
+    title: Sentry
+    type: server
+    image: docker/mcp-quickstart:sentry
+    tools:
+      - name: sentry_get_issue
+      - name: sentry_get_issue_tags
+      - name: sentry_get_issue_events
+      - name: sentry_search_issues
+      - name: sentry_get_projects
+      - name: sentry_get_project_issues
+  linear:
+    description: Issue tracking and project management via Linear.
+    title: Linear
+    type: server
+    image: docker/mcp-quickstart:linear
+    tools:
+      - name: linear_create_issue
+      - name: linear_search_issues
+      - name: linear_get_issue
+      - name: linear_update_issue
+      - name: linear_get_workflow_states
+      - name: linear_get_teams
+      - name: linear_get_projects
+      - name: linear_get_project
+      - name: linear_create_project
+      - name: linear_search_projects
+      - name: linear_get_user
+  stripe:
+    description: Payment processing and billing via Stripe.
+    title: Stripe
+    type: server
+    image: docker/mcp-quickstart:stripe
+    tools:
+      - name: stripe_create_customer
+      - name: stripe_list_customers
+      - name: stripe_retrieve_customer
+      - name: stripe_search_customers
+      - name: stripe_create_price
+      - name: stripe_list_prices
+      - name: stripe_create_product
+      - name: stripe_list_products
+      - name: stripe_create_invoice
+      - name: stripe_retrieve_invoice
+      - name: stripe_finalize_invoice
+      - name: stripe_list_invoices
+      - name: stripe_search_invoices
+      - name: stripe_create_payment_link
+      - name: stripe_create_subscription
+      - name: stripe_retrieve_subscription
+      - name: stripe_list_subscriptions
+      - name: stripe_cancel_subscription
+      - name: stripe_list_charges
+      - name: stripe_search_charges
+      - name: stripe_list_refunds
+      - name: stripe_retrieve_balance
+      - name: stripe_list_payment_methods
+      - name: stripe_get_event
+      - name: stripe_list_events

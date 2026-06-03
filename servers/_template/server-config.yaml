@@ -1,0 +1,58 @@
+# Server configuration template for registering this MCP server in the StealthO gateway.
+# Copy this file to the server-specific directory and update values accordingly.
+
+server:
+  name: "your-server-name"
+  display_name: "Your Server Display Name"
+  description: "Description of what this server does."
+
+  # Docker image reference
+  image: "stealtho/your-server-mcp:latest"
+
+  # Container configuration
+  container:
+    network: "stealtho-mcp-network"
+    restart_policy: "unless-stopped"
+    memory_limit: "256m"
+    cpu_limit: "0.5"
+    environment:
+      MCP_SERVER_NAME: "your-server-name"
+      MCP_LOG_LEVEL: "INFO"
+    volumes:
+      - "stealtho_data:/data"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # MCP protocol settings
+  mcp:
+    transport: "stdio"
+    protocol_version: "2024-11-05"
+
+  # Tool definitions
+  tools:
+    - name: "hello_world"
+      description: "Example tool that greets a user by name"
+      input_schema:
+        type: "object"
+        properties:
+          name:
+            type: "string"
+            description: "The name to greet"
+          greeting:
+            type: "string"
+            description: "Optional greeting prefix"
+            default: "Hello"
+        required:
+          - "name"
+
+  # Gateway routing
+  gateway:
+    enabled: true
+    rate_limit: 100
+    timeout_seconds: 30
+    allowed_origins:
+      - "*"

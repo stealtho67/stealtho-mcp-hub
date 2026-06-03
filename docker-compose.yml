@@ -1,0 +1,157 @@
+﻿version: "3.9"
+
+networks:
+  stealtho-mcp-net:
+    driver: bridge
+    name: stealtho-mcp-net
+
+volumes:
+  workspace-data:
+    driver: local
+
+services:
+  # Filesystem Safe — sandboxed file operations
+  filesystem-safe:
+    build:
+      context: ./servers/filesystem-safe
+      dockerfile: Dockerfile
+    image: stealtho/filesystem-safe-mcp:latest
+    container_name: stealtho-filesystem-safe
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - WORKSPACE_ROOT=/workspace
+    volumes:
+      - ./workspace:/workspace:ro
+    networks:
+      - stealtho-mcp-net
+    restart: unless-stopped
+
+  # Agent Workspace — shared workspace for agents
+  agent-workspace:
+    build:
+      context: ./servers/agent-workspace
+      dockerfile: Dockerfile
+    image: stealtho/agent-workspace-mcp:latest
+    container_name: stealtho-agent-workspace
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - WORKSPACE_ROOT=/workspace
+    volumes:
+      - ./workspace:/workspace
+    networks:
+      - stealtho-mcp-net
+    restart: unless-stopped
+
+  # YouTube Transcript — fetch video transcripts
+  youtube-transcript:
+    build:
+      context: ./servers/youtube-transcript
+      dockerfile: Dockerfile
+    image: stealtho/youtube-transcript-mcp:latest
+    container_name: stealtho-youtube-transcript
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    networks:
+      - stealtho-mcp-net
+    restart: unless-stopped
+
+  # GitHub Tools — repo management
+  github-tools:
+    build:
+      context: ./servers/github-tools
+      dockerfile: Dockerfile
+    image: stealtho/github-tools-mcp:latest
+    container_name: stealtho-github-tools
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+    networks:
+      - stealtho-mcp-net
+    restart: unless-stopped
+
+  # Web Research — search and scrape
+  web-research:
+    build:
+      context: ./servers/web-research
+      dockerfile: Dockerfile
+    image: stealtho/web-research-mcp:latest
+    container_name: stealtho-web-research
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - SEARCH_API_KEY=${SEARCH_API_KEY:-}
+    networks:
+      - stealtho-mcp-net
+    restart: unless-stopped
+
+  # Docker Control — manage Docker from agents
+  docker-control:
+    build:
+      context: ./servers/docker-control
+      dockerfile: Dockerfile
+    image: stealtho/docker-control-mcp:latest
+    container_name: stealtho-docker-control
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    volumes:
+      - //var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - stealtho-mcp-net
+    restart: unless-stopped
+
+  # Game Clipper Tools — clip recording/playback
+  game-clipper-tools:
+    build:
+      context: ./servers/game-clipper-tools
+      dockerfile: Dockerfile
+    image: stealtho/game-clipper-tools-mcp:latest
+    container_name: stealtho-game-clipper-tools
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - WORKSPACE_ROOT=/workspace
+    volumes:
+      - ./workspace:/workspace
+    networks:
+      - stealtho-mcp-net
+    restart: unless-stopped
+
+  # StealthO Project Tools — pipeline management
+  stealtho-project-tools:
+    build:
+      context: ./servers/stealtho-project-tools
+      dockerfile: Dockerfile
+    image: stealtho/stealtho-project-tools-mcp:latest
+    container_name: stealtho-project-tools
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - WORKSPACE_ROOT=/workspace
+    volumes:
+      - ./workspace:/workspace
+    networks:
+      - stealtho-mcp-net
+    restart: unless-stopped
+
+  # ──── StealthO Host Bridge — THE MAIN MCP FOR HOST COMMANDS ────
+  # Docker-isolated MCP server that proxies real commands to Windows via host agent
+  stealtho-host-bridge:
+    build:
+      context: ./servers/stealtho-host-bridge
+      dockerfile: Dockerfile
+    image: stealtho/host-bridge-mcp:latest
+    container_name: stealtho-host-bridge
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - SERVER_MODE=${HOST_BRIDGE_MODE:-stdio}
+      - HOST_AGENT_URL=http://host.docker.internal:${HOST_AGENT_PORT:-8912}
+      - WORKSPACE_ROOT=/workspace
+    volumes:
+      - ./workspace:/workspace
+      - //var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - stealtho-mcp-net
+    restart: unless-stopped
+    # SSE mode alternative (uncomment for network access):
+    # ports:
+    #   - "${HOST_BRIDGE_SSE_PORT:-8910}:8910"
+    # environment:
+    #   - SERVER_MODE=sse

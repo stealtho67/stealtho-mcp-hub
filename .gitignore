@@ -1,0 +1,92 @@
+# StealthO MCP Hub - .gitignore
+
+# Environment and Secrets
+.env
+.env.local
+.env.*.local
+secrets/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+env/
+
+# Build artifacts
+dist/
+build/
+*.tsbuildinfo
+vite.config.d.ts
+vite.config.js
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log
+
+# Databases
+command-center/backend/data/*.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Workspace
+workspace/
+!workspace/.gitkeep
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+*.code-workspace
+
+# Test and Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Backup and Temp
+backup/
+tmp/
+temp/
+*.bak
+*.backup
+*.tmp
+
+# Binary
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Generated
+*.js.map
+*.css.map
+.eslintcache
+
+# Git artifacts
+*.orig
+*.patch
+*.rej

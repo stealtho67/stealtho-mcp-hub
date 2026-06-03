@@ -1,0 +1,148 @@
+version: 2
+name: stealtho-custom
+displayName: StealthO Custom MCP Servers
+registry:
+  filesystem-safe:
+    description: Safe filesystem access for approved StealthO workspace folders.
+    title: StealthO Filesystem Safe
+    type: server
+    image: stealtho/filesystem-safe-mcp:latest
+    tools:
+      - name: list_files
+      - name: read_file
+      - name: write_file
+      - name: create_folder
+      - name: search_files
+      - name: move_file
+      - name: copy_file
+      - name: get_file_info
+  agent-workspace:
+    description: Shared agent workspace for task reports, handoffs, and notes.
+    title: StealthO Agent Workspace
+    type: server
+    image: stealtho/agent-workspace-mcp:latest
+    tools:
+      - name: create_task_file
+      - name: update_task_status
+      - name: create_agent_note
+      - name: read_agent_notes
+      - name: write_handoff
+      - name: list_active_projects
+      - name: save_research
+      - name: save_build_report
+      - name: save_debug_report
+  youtube-transcript:
+    description: Extract and analyze YouTube video transcripts.
+    title: StealthO YouTube Transcript
+    type: server
+    image: stealtho/youtube-transcript-mcp:latest
+    tools:
+      - name: get_transcript
+      - name: get_video_metadata
+      - name: get_timed_transcript
+      - name: summarize_video
+      - name: extract_steps_from_video
+  github-tools:
+    description: Safe GitHub repository inspection and management.
+    title: StealthO GitHub Tools
+    type: server
+    image: stealtho/github-tools-mcp:latest
+    tools:
+      - name: list_repos
+      - name: read_repo_file
+      - name: search_repo
+      - name: create_branch
+      - name: create_issue
+      - name: create_pull_request
+      - name: read_issues
+      - name: read_pull_requests
+  web-research:
+    description: Controlled web research with rate limits and safe output.
+    title: StealthO Web Research
+    type: server
+    image: stealtho/web-research-mcp:latest
+    tools:
+      - name: search_web
+      - name: fetch_url
+      - name: summarize_page
+      - name: extract_links
+      - name: save_research_report
+  docker-control:
+    description: Inspect and manage Docker MCP infrastructure.
+    title: StealthO Docker Control
+    type: server
+    image: stealtho/docker-control-mcp:latest
+    tools:
+      - name: list_containers
+      - name: list_images
+      - name: build_server_image
+      - name: restart_server
+      - name: view_logs
+      - name: inspect_container
+      - name: run_health_check
+  game-clipper-tools:
+    description: Support tools for the StealthO AI Game Clipper.
+    title: StealthO Game Clipper Tools
+    type: server
+    image: stealtho/game-clipper-tools-mcp:latest
+    tools:
+      - name: inspect_video_file
+      - name: list_game_clipper_exports
+      - name: read_render_logs
+      - name: run_ffmpeg_probe
+      - name: run_release_check
+      - name: save_clip_pipeline_report
+  stealtho-project-tools:
+    description: Shared StealthO project management tools.
+    title: StealthO Project Tools
+    type: server
+    image: stealtho/stealtho-project-tools-mcp:latest
+    tools:
+      - name: create_project_plan
+      - name: create_release_checklist
+      - name: inspect_project_structure
+      - name: generate_debug_report
+      - name: save_product_context
+      - name: list_stealtho_projects
+
+  stealtho-host-bridge:
+    description: |
+      THE MAIN StealthO MCP — Docker-isolated server that proxies real shell/git/filesystem
+      commands to the Windows host via a lightweight host agent. Replaces unreliable agent handoffs
+      with standard MCP protocol. Fully extensible with dynamic tool plugins.
+    title: StealthO Host Bridge
+    type: server
+    image: stealtho/host-bridge-mcp:latest
+    tools:
+      # Shell tools
+      - name: host_shell
+      - name: host_shell_powershell
+      # Git tools
+      - name: git_run
+      - name: git_status
+      - name: git_log
+      - name: git_diff
+      - name: git_commit
+      - name: git_push
+      - name: git_branch
+      - name: git_clone
+      # Filesystem tools
+      - name: host_read_file
+      - name: host_write_file
+      - name: host_search_files
+      - name: host_list_dir
+      - name: host_mkdir
+      - name: host_delete
+      - name: host_copy
+      - name: host_move
+      - name: host_stat
+      # Docker tools
+      - name: docker_ps
+      - name: docker_images
+      - name: docker_logs
+      - name: docker_start
+      - name: docker_stop
+      - name: docker_restart
+      - name: docker_exec
+      - name: docker_inspect
+      - name: docker_run

@@ -1,0 +1,29 @@
+version: 2
+servers:
+  filesystem-safe:
+    enabled: true
+    catalog: stealtho-custom
+  agent-workspace:
+    enabled: true
+    catalog: stealtho-custom
+  youtube-transcript:
+    enabled: true
+    catalog: stealtho-custom
+  github-tools:
+    enabled: true
+    catalog: stealtho-custom
+  web-research:
+    enabled: true
+    catalog: stealtho-custom
+  docker-control:
+    enabled: true
+    catalog: stealtho-custom
+  game-clipper-tools:
+    enabled: true
+    catalog: stealtho-custom
+  stealtho-project-tools:
+    enabled: true
+    catalog: stealtho-custom
+  stealtho-host-bridge:
+    enabled: true
+    catalog: stealtho-custom
